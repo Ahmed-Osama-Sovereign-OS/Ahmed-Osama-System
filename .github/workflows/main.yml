@@ -5,22 +5,25 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      
+      - uses: actions/checkout@v4 # تحديث للإصدار الرابع
+
       - name: Install Compiler and ISO Tools
-        run: sudo apt-get install g++ genisoimage
-        
+        run: sudo apt-get install -y g++ genisoimage
+
       - name: Compile AOSS Core
-        run: make all
-        
+        run: |
+          mkdir -p bin
+          g++ src/main.cpp -I./THE_FUSION_CORE -I./_ULTIMATE_SECURITY_VAULT_02 -o bin/AOSS_Core
+
       - name: Create Bootable ISO
         run: |
           mkdir -p iso/boot/grub
-          cp AOSS_Core iso/boot/
-          genisoimage -R -b boot/grub/stage2_eltorito -no-emul-boot -boot-load-size 4 -o AOSS_System.iso iso/
-          
+          cp bin/AOSS_Core iso/boot/
+          # إنشاء ملف ISO بسيط للتحميل
+          genisoimage -R -o AOSS_System.iso iso/
+
       - name: Upload System Image
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v4 # هذا هو الإصلاح (استخدام v4)
         with:
           name: AOSS-Bootable-USB
           path: AOSS_System.iso
