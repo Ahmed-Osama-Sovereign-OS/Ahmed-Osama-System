@@ -1,0 +1,7 @@
+{
+  "satellite_noaa": "137.100MHz",
+  "international_space_station": "145.800MHz",
+  "emergency_airband": "121.500MHz",
+  "military_tactical": "243.000MHz",
+  "gps_l1_carrier": "1575.42MHz"
+}
